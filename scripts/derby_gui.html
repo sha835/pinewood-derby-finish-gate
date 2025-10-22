@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinewood Derby Control Center</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        header {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            background: linear-gradient(to right, #fbbf24, #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+        .subtitle { color: #9ca3af; }
+        
+        .status-bar {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(31, 41, 55, 0.5);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        .status-dot.on { background: #22c55e; }
+        .status-dot.off { background: #ef4444; animation: none; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: rgba(17, 24, 39, 0.8);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid #374151;
+            margin-bottom: 24px;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .tab:hover { color: #e5e7eb; background: rgba(55, 65, 81, 0.5); }
+        .tab.active { background: #2563eb; color: white; }
+        
+        .content {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 500px;
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #e5e7eb;
+            font-size: 16px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-success {
+            background: #22c55e;
+            color: white;
+        }
+        .btn-success:hover { background: #16a34a; }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        .btn-warning:hover { background: #d97706; }
+        .btn:disabled {
+            background: #4b5563;
+            cursor: not-allowed;
+        }
+        
+        .grid { display: grid; gap: 24px; }
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+        
+        .card {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .card h3 {
+            margin-bottom: 16px;
+            color: #fbbf24;
+        }
+        
+        .racer-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .racer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f2937;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .racer-info h4 { margin-bottom: 4px; }
+        .racer-info p { color: #9ca3af; font-size: 14px; }
+        
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .alert-info {
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid #2563eb;
+            color: #93c5fd;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #374151;
+        }
+        th {
+            background: #1f2937;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: rgba(55, 65, 81, 0.3);
+        }
+        
+        .big-button {
+            width: 100%;
+            padding: 24px;
+            font-size: 20px;
+            margin-top: 16px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        .stat-label {
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏁 Pinewood Derby Control Center</h1>
+            <p class="subtitle">Complete tournament management system</p>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-dot" id="status-tourney"></div>
+                    <span>Tournament Manager</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot" id="status-listener"></div>
+                    <span>Race Listener</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot" id="status-bracket"></div>
+                    <span>Web Bracket</span>
+                </div>
+                <div class="status-item">
+                    <span id="racer-count">0 racers</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(event, 'setup')">Setup Racers</button>
+            <button class="tab" onclick="switchTab(event, 'monitor')">Race Monitor</button>
+            <button class="tab" onclick="switchTab(event, 'schedule')">Schedule</button>
+            <button class="tab" onclick="switchTab(event, 'settings')">Settings</button>
+        </div>
+        
+        <div class="content">
+            <!-- Setup Tab -->
+            <div id="setup-tab" class="tab-content active">
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>Add New Racer</h3>
+                        <div class="form-group">
+                            <label>Racer Name *</label>
+                            <input type="text" id="racer-name" placeholder="e.g., Michael Smith">
+                        </div>
+                        <div class="form-group">
+                            <label>Rank (Optional)</label>
+                            <input type="text" id="racer-rank" placeholder="e.g., Wolf, Bear, Webelos">
+                        </div>
+                        <button class="btn btn-success" onclick="addRacer()">Add Racer</button>
+                        
+                        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid #374151;">
+                            <h4 style="margin-bottom: 12px;">Import from CSV</h4>
+                            <div class="form-group">
+                                <label>Upload CSV File</label>
+                                <input type="file" id="csv-file" accept=".csv" 
+                                       style="padding: 8px; background: #1f2937; border: 1px solid #374151; border-radius: 8px; color: #e5e7eb; width: 100%;">
+                            </div>
+                            <button class="btn btn-primary" onclick="importCSV()">Import CSV</button>
+                            <p style="font-size: 12px; color: #9ca3af; margin-top: 8px;">
+                                CSV format: name,rank<br>
+                                <a href="#" onclick="downloadTemplate(); return false;" style="color: #60a5fa;">Download template</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Registered Racers (<span id="racer-list-count">0</span>)</h3>
+                        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                            <button class="btn btn-primary" onclick="exportCSV()" style="flex: 1; padding: 8px;">
+                                Export CSV
+                            </button>
+                            <button class="btn btn-danger" onclick="clearAllRacers()" style="flex: 1; padding: 8px;">
+                                Clear All
+                            </button>
+                        </div>
+                        <div class="racer-list" id="racer-list">
+                            <p style="text-align: center; color: #6b7280; padding: 40px 0;">
+                                No racers registered yet
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-warning big-button" id="start-tournament-btn" onclick="startTournament()" disabled>
+                    Start Tournament
+                </button>
+            </div>
+            
+            <!-- Monitor Tab -->
+            <div id="monitor-tab" class="tab-content">
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-racers">0</div>
+                        <div class="stat-label">Total Racers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-completed">0</div>
+                        <div class="stat-label">Heats Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">Total Heats</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-current">—</div>
+                        <div class="stat-label">Current Heat</div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>🏁 Race Instructions:</strong><br>
+                    1. Press the gate button to arm the next heat<br>
+                    2. Racer names will appear on the LED display<br>
+                    3. Release the gate to start the race<br>
+                    4. Times are recorded automatically<br>
+                    5. Results appear on display and bracket updates
+                </div>
+                
+                <div class="card">
+                    <h3>System Controls</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn btn-danger" onclick="stopAllSystems()">Stop All Systems</button>
+                        <button class="btn btn-primary" onclick="viewBracket()">Open Web Bracket</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Schedule Tab -->
+            <div id="schedule-tab" class="tab-content">
+                <h2 style="margin-bottom: 16px;">Tournament Schedule</h2>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Session</th>
+                                <th>Heat #</th>
+                                <th>Bracket</th>
+                                <th>Round</th>
+                                <th>Lane 1</th>
+                                <th>Lane 2</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px; color: #6b7280;">
+                                    Schedule will be generated when tournament starts
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div id="settings-tab" class="tab-content">
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>Arduino Settings</h3>
+                        <div class="form-group">
+                            <label>Serial Port</label>
+                            <input type="text" id="arduino-port" value="/dev/ttyACM0">
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Web Server</h3>
+                        <div class="form-group">
+                            <label>Bracket Viewer Port</label>
+                            <input type="number" id="web-port" value="8080">
+                        </div>
+                        <div class="alert alert-info" style="margin-top: 16px;">
+                            <strong>Spectator URL:</strong><br>
+                            <code id="spectator-url">http://localhost:8080/bracket_view.html</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let refreshInterval;
+        
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+        
+        async function fetchAPI(endpoint, options = {}) {
+            try {
+                const response = await fetch('/api/' + endpoint, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                alert('Error communicating with server: ' + error.message);
+                throw error;
+            }
+        }
+        
+        async function loadRacers() {
+            try {
+                const data = await fetchAPI('racers');
+                const list = document.getElementById('racer-list');
+                const count = document.getElementById('racer-list-count');
+                const racerCount = document.getElementById('racer-count');
+                
+                count.textContent = data.racers.length;
+                racerCount.textContent = data.racers.length + ' racers';
+                
+                if (data.racers.length === 0) {
+                    list.innerHTML = '<p style="text-align: center; color: #6b7280; padding: 40px 0;">No racers registered yet</p>';
+                    document.getElementById('start-tournament-btn').disabled = true;
+                } else {
+                    list.innerHTML = data.racers.map(r => `
+                        <div class="racer-item">
+                            <div class="racer-info">
+                                <h4>${r.name}</h4>
+                                ${r.rank ? `<p>${r.rank}</p>` : ''}
+                            </div>
+                            <button class="btn btn-danger" onclick="removeRacer(${r.id})">Remove</button>
+                        </div>
+                    `).join('');
+                    document.getElementById('start-tournament-btn').disabled = data.racers.length < 2;
+                }
+            } catch (error) {
+                console.error('Error loading racers:', error);
+            }
+        }
+        
+        async function addRacer() {
+            const name = document.getElementById('racer-name').value.trim();
+            const rank = document.getElementById('racer-rank').value.trim();
+            
+            if (!name) {
+                alert('Please enter a racer name');
+                return;
+            }
+            
+            try {
+                await fetchAPI('racers/add', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({name, rank})
+                });
+                
+                document.getElementById('racer-name').value = '';
+                document.getElementById('racer-rank').value = '';
+                await loadRacers();
+            } catch (error) {
+                console.error('Error adding racer:', error);
+            }
+        }
+        
+        async function removeRacer(id) {
+            if (!confirm('Remove this racer?')) return;
+            
+            try {
+                await fetchAPI('racers/remove', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({id})
+                });
+                
+                await loadRacers();
+            } catch (error) {
+                console.error('Error removing racer:', error);
+            }
+        }
+        
+        async function importCSV() {
+            const fileInput = document.getElementById('csv-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a CSV file first');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const text = e.target.result;
+                    const lines = text.split('\n');
+                    
+                    let startIdx = 0;
+                    if (lines[0].toLowerCase().includes('name')) {
+                        startIdx = 1;
+                    }
+                    
+                    let imported = 0;
+                    let errors = [];
+                    
+                    for (let i = startIdx; i < lines.length; i++) {
+                        const line = lines[i].trim();
+                        if (!line) continue;
+                        
+                        const parts = line.split(',').map(p => p.trim().replace(/^["']|["']$/g, ''));
+                        const name = (parts[0] || '').trim();
+                        const rank = (parts[1] || '').trim();
+                        
+                        if (name) {
+                            try {
+                                await fetchAPI('racers/add', {
+                                    method: 'POST',
+                                    headers: {'Content-Type': 'application/json'},
+                                    body: JSON.stringify({name, rank})
+                                });
+                                imported++;
+                            } catch (error) {
+                                errors.push(`Line ${i + 1}: ${name}`);
+                            }
+                        }
+                    }
+                    
+                    await loadRacers();
+                    
+                    if (errors.length > 0) {
+                        alert(`Imported ${imported} racers.\n\nErrors on:\n${errors.join('\n')}`);
+                    } else {
+                        alert(`Successfully imported ${imported} racers!`);
+                    }
+                    
+                    fileInput.value = '';
+                } catch (error) {
+                    alert('Error importing CSV: ' + error.message);
+                    console.error('CSV Import Error:', error);
+                }
+            };
+            
+            reader.onerror = () => {
+                alert('Error reading file');
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        function downloadTemplate() {
+            const csv = 'name,rank\nMichael Smith,Wolf\nSarah Johnson,Bear\nDavid Lee,Webelos\n';
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'racers_template.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        async function exportCSV() {
+            const data = await fetchAPI('racers');
+            
+            if (data.racers.length === 0) {
+                alert('No racers to export');
+                return;
+            }
+            
+            let csv = 'name,rank\n';
+            data.racers.forEach(r => {
+                csv += `"${r.name}","${r.rank || ''}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `racers_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+        
+        async function clearAllRacers() {
+            try {
+                const data = await fetchAPI('racers');
+                
+                if (data.racers.length === 0) {
+                    alert('No racers to clear');
+                    return;
+                }
+                
+                if (!confirm(`Clear all ${data.racers.length} racers? This cannot be undone.`)) {
+                    return;
+                }
+                
+                const result = await fetchAPI('racers/clear', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                
+                if (result.success) {
+                    alert('All racers cleared');
+                    await loadRacers();
+                } else {
+                    alert('Error clearing racers: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error clearing racers:', error);
+            }
+        }
+        
+        async function startTournament() {
+            if (!confirm('Start the tournament? This will launch all systems.')) return;
+            
+            try {
+                const result = await fetchAPI('tournament/start', {method: 'POST'});
+                
+                if (result.success) {
+                    alert('Tournament started successfully!\n\n' + result.message);
+                    document.querySelectorAll('.tab')[1].click();
+                    await loadStatus();
+                } else {
+                    alert('Error starting tournament:\n' + result.message);
+                }
+            } catch (error) {
+                console.error('Error starting tournament:', error);
+            }
+        }
+        
+        async function stopAllSystems() {
+            if (!confirm('Stop all systems? You can restart them later.')) return;
+            
+            try {
+                const result = await fetchAPI('tournament/stop', {method: 'POST'});
+                alert(result.message);
+                await loadStatus();
+            } catch (error) {
+                console.error('Error stopping systems:', error);
+            }
+        }
+        
+        async function loadStatus() {
+            try {
+                const status = await fetchAPI('status');
+                
+                document.getElementById('status-tourney').className = 'status-dot ' + (status.process_status.tourney_manager ? 'on' : 'off');
+                document.getElementById('status-listener').className = 'status-dot ' + (status.process_status.race_listener ? 'on' : 'off');
+                document.getElementById('status-bracket').className = 'status-dot ' + (status.process_status.bracket_server ? 'on' : 'off');
+                
+                document.getElementById('stat-racers').textContent = status.tournament_status.total_racers;
+                document.getElementById('stat-completed').textContent = status.tournament_status.completed_heats;
+                document.getElementById('stat-total').textContent = status.tournament_status.total_heats;
+                document.getElementById('stat-current').textContent = status.tournament_status.current_heat || '—';
+            } catch (error) {
+                console.error('Error loading status:', error);
+            }
+        }
+        
+        async function loadSchedule() {
+            try {
+                const data = await fetchAPI('schedule');
+                const tbody = document.getElementById('schedule-body');
+                
+                if (data.schedule.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #6b7280;">Schedule will be generated when tournament starts</td></tr>';
+                } else {
+                    tbody.innerHTML = data.schedule.map(h => `
+                        <tr>
+                            <td>${h.session}</td>
+                            <td>${h.heat}</td>
+                            <td>${h.bracket}</td>
+                            <td>${h.round}</td>
+                            <td>${h.lane1}</td>
+                            <td>${h.lane2}</td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading schedule:', error);
+            }
+        }
+        
+        function viewBracket() {
+            const port = document.getElementById('web-port').value;
+            window.open(`http://${window.location.hostname}:${port}/bracket_view.html`, '_blank');
+        }
+        
+        async function autoRefresh() {
+            await loadStatus();
+            await loadSchedule();
+        }
+        
+        window.addEventListener('load', async () => {
+            await loadRacers();
+            await loadStatus();
+            await loadSchedule();
+            
+            const port = document.getElementById('web-port').value;
+            document.getElementById('spectator-url').textContent = 
+                `http://${window.location.hostname}:${port}/bracket_view.html`;
+            
+            refreshInterval = setInterval(autoRefresh, 2000);
+        });
+        
+        document.getElementById('racer-name').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addRacer();
+        });
+        document.getElementById('racer-rank').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addRacer();
+        });
+    </script>
+</body>
+</html>

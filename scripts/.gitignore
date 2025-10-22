@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.env
+.venv/
+venv/
+
+# Editors & OS
+.DS_Store
+.idea/
+.vscode/
+
+# Logs & junk
+*.log
+*.tmp
+*.swp
+
+# Build/output (if any)
+dist/
+build/
+
+# Images/videos (keep, but don't auto-track huge binaries with history)
+# Consider Git LFS if you store many photos from your finish line camera

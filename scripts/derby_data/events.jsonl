@@ -1,0 +1,38 @@
+{"status": "idle", "msg": "Close gate to arm"}
+{"status": "armed", "heat": 1}
+{"event": "start", "heat": 1, "t0_raw_us": 9286872}
+{"event": "finish", "lane": 1, "t_raw_us": 10965848, "t_us": 1678976}
+{"event": "finish", "lane": 2, "t_raw_us": 11978156, "t_us": 2691284}
+{"heat": 1, "t0_raw_us": 9286872, "l1_raw_us": 10965848, "l2_raw_us": 11978156, "lane1_us": 1678976, "lane2_us": 2691284, "winner": 1, "dnf": []}
+{"status": "idle", "msg": "Close gate to arm"}
+{"status": "armed", "heat": 1}
+{"event": "start", "heat": 1, "t0_raw_us": 15736380}
+{"event": "finish", "lane": 2, "t_raw_us": 20794020, "t_us": 5057640}
+{"event": "finish", "lane": 1, "t_raw_us": 20811856, "t_us": 5075476}
+{"heat": 1, "t0_raw_us": 15736380, "l1_raw_us": 20811856, "l2_raw_us": 20794020, "lane1_us": 5075476, "lane2_us": 5057640, "winner": 2, "dnf": []}
+{"status": "armed", "heat": 2}
+{"event": "start", "heat": 2, "t0_raw_us": 50596392}
+{"event": "finish", "lane": 1, "t_raw_us": 57057276, "t_us": 6460884}
+{"event": "finish", "lane": 2, "t_raw_us": 57399936, "t_us": 6803544}
+{"heat": 2, "t0_raw_us": 50596392, "l1_raw_us": 57057276, "l2_raw_us": 57399936, "lane1_us": 6460884, "lane2_us": 6803544, "winner": 1, "dnf": []}
+{"status": "armed", "heat": 3}
+{"event": "start", "heat": 3, "t0_raw_us": 162050216}
+{"event": "finish", "lane": 1, "t_raw_us": 167530816, "t_us": 5480600}
+{"event": "finish", "lane": 2, "t_raw_us": 167886820, "t_us": 5836604}
+{"heat": 3, "t0_raw_us": 162050216, "l1_raw_us": 167530816, "l2_raw_us": 167886820, "lane1_us": 5480600, "lane2_us": 5836604, "winner": 1, "dnf": []}
+{"status": "idle", "msg": "Close gate to arm"}
+{"status": "armed", "heat": 1}
+{"event": "start", "heat": 1, "t0_raw_us": 38514960}
+{"event": "finish", "lane": 1, "t_raw_us": 40496056, "t_us": 1981096}
+{"event": "finish", "lane": 2, "t_raw_us": 41819328, "t_us": 3304368}
+{"heat": 1, "t0_raw_us": 38514960, "l1_raw_us": 40496056, "l2_raw_us": 41819328, "lane1_us": 1981096, "lane2_us": 3304368, "winner": 1, "dnf": []}
+{"status": "armed", "heat": 2}
+{"event": "start", "heat": 2, "t0_raw_us": 78419984}
+{"event": "finish", "lane": 2, "t_raw_us": 83790844, "t_us": 5370860}
+{"event": "finish", "lane": 1, "t_raw_us": 84066656, "t_us": 5646672}
+{"heat": 2, "t0_raw_us": 78419984, "l1_raw_us": 84066656, "l2_raw_us": 83790844, "lane1_us": 5646672, "lane2_us": 5370860, "winner": 2, "dnf": []}
+{"status": "armed", "heat": 3}
+{"event": "start", "heat": 3, "t0_raw_us": 170476640}
+{"event": "finish", "lane": 2, "t_raw_us": 175044564, "t_us": 4567924}
+{"event": "finish", "lane": 1, "t_raw_us": 175400044, "t_us": 4923404}
+{"heat": 3, "t0_raw_us": 170476640, "l1_raw_us": 175400044, "l2_raw_us": 175044564, "lane1_us": 4923404, "lane2_us": 4567924, "winner": 2, "dnf": []}

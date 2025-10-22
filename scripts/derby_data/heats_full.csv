@@ -1,0 +1,129 @@
+session,heat,bracket,round,match_id,lane1_name,lane1_rank,lane2_name,lane2_rank
+1,1,WB,1,WB-R1-M1,Jaxon Young,Bear,Charles Mitchell,Lion
+1,2,WB,1,WB-R1-M2,Luke Clark,Lion,Lincoln Anderson,Bear
+1,3,WB,1,WB-R1-M3,Jack King,Webelos,Grayson Mitchell,Tiger
+1,4,WB,1,WB-R1-M4,Samuel Jackson,Lion,Wyatt Flores,Bear
+1,5,WB,1,WB-R1-M5,Samuel Rodriguez,Tiger,Joseph Young,Wolf
+1,6,WB,1,WB-R1-M6,Michael Roberts,Tiger,Eli Roberts,Tiger
+1,7,WB,1,WB-R1-M7,William Green,Webelos,Wyatt Nelson,Bear
+1,8,WB,1,WB-R1-M8,Ryan Ramirez,Lion,Michael Gonzalez,Webelos
+1,9,WB,1,WB-R1-M9,Joseph Thomas,Webelos,Joshua Campbell,Bear
+1,10,WB,1,WB-R1-M10,Logan Robinson,Bear,Thomas Sanchez,Bear
+1,11,WB,1,WB-R1-M11,Hunter Taylor,Tiger,Grayson Moore,Bear
+1,12,WB,1,WB-R1-M12,Samuel Lee,Wolf,William Miller,Lion
+1,13,WB,1,WB-R1-M13,Charles Mitchell,Wolf,Dylan Perez,Bear
+1,14,WB,1,WB-R1-M14,Lincoln Garcia,Webelos,Michael Nelson,Tiger
+1,15,WB,1,WB-R1-M15,James Harris,Webelos,Benjamin Miller,Lion
+1,16,WB,1,WB-R1-M16,Elijah Johnson,Wolf,Carter Thompson,Webelos
+1,17,WB,1,WB-R1-M17,Jacob Anderson,Webelos,Luke Gonzalez,Wolf
+1,18,WB,1,WB-R1-M18,Isaac Moore,Tiger,Anthony Green,Bear
+1,19,WB,1,WB-R1-M19,Samuel Jackson,Bear,Jayden Nelson,Webelos
+1,20,WB,1,WB-R1-M20,Grayson Nelson,Tiger,Henry Hill,Lion
+1,21,WB,1,WB-R1-M21,Hunter Mitchell,Wolf,William Nelson,Webelos
+1,22,WB,1,WB-R1-M22,Eli Wilson,Wolf,Lincoln King,Webelos
+1,23,WB,1,WB-R1-M23,Elijah Ramirez,Lion,Jack Hall,Wolf
+1,24,WB,1,WB-R1-M24,Grayson Gonzalez,Webelos,David Williams,Tiger
+1,25,WB,1,WB-R1-M25,Jayden Garcia,Wolf,Christopher Harris,Wolf
+1,26,WB,1,WB-R1-M26,Jack Thompson,Webelos,Thomas Brown,Wolf
+1,27,WB,1,WB-R1-M27,Levi King,Webelos,Wyatt Nelson,Tiger
+1,28,WB,1,WB-R1-M28,Grayson Nelson,Webelos,Joshua Carter,Wolf
+1,29,WB,1,WB-R1-M29,Dylan Davis,Webelos,Hunter Martinez,Wolf
+1,30,WB,1,WB-R1-M30,Aaron Martin,Wolf,TBD,
+1,31,WB,1,WB-R1-M31,TBD,,TBD,
+1,32,WB,1,WB-R1-M32,TBD,,TBD,
+2,33,LB,1,LB-R1-M1,Charles Mitchell,Lion,Lincoln Anderson,Bear
+2,34,LB,1,LB-R1-M2,Grayson Mitchell,Tiger,TBD,
+2,35,LB,1,LB-R1-M3,TBD,,TBD,
+2,36,LB,1,LB-R1-M4,TBD,,TBD,
+2,37,LB,1,LB-R1-M5,TBD,,TBD,
+2,38,LB,1,LB-R1-M6,TBD,,TBD,
+2,39,LB,1,LB-R1-M7,TBD,,TBD,
+2,40,LB,1,LB-R1-M8,TBD,,TBD,
+2,41,LB,1,LB-R1-M9,TBD,,TBD,
+2,42,LB,1,LB-R1-M10,TBD,,TBD,
+2,43,LB,1,LB-R1-M11,TBD,,TBD,
+2,44,LB,1,LB-R1-M12,TBD,,TBD,
+2,45,LB,1,LB-R1-M13,TBD,,TBD,
+2,46,LB,1,LB-R1-M14,TBD,,TBD,
+2,47,LB,1,LB-R1-M15,TBD,,TBD,
+2,48,LB,1,LB-R1-M16,TBD,,TBD,
+3,49,WB,2,WB-R2-M1,Jaxon Young,Bear,Luke Clark,Lion
+3,50,WB,2,WB-R2-M2,Jack King,Webelos,TBD,
+3,51,WB,2,WB-R2-M3,TBD,,TBD,
+3,52,WB,2,WB-R2-M4,TBD,,TBD,
+3,53,WB,2,WB-R2-M5,TBD,,TBD,
+3,54,WB,2,WB-R2-M6,TBD,,TBD,
+3,55,WB,2,WB-R2-M7,TBD,,TBD,
+3,56,WB,2,WB-R2-M8,TBD,,TBD,
+3,57,WB,2,WB-R2-M9,TBD,,TBD,
+3,58,WB,2,WB-R2-M10,TBD,,TBD,
+3,59,WB,2,WB-R2-M11,TBD,,TBD,
+3,60,WB,2,WB-R2-M12,TBD,,TBD,
+3,61,WB,2,WB-R2-M13,TBD,,TBD,
+3,62,WB,2,WB-R2-M14,TBD,,TBD,
+3,63,WB,2,WB-R2-M15,TBD,,Aaron Martin,Wolf
+3,64,WB,2,WB-R2-M16,TBD,,TBD,
+4,65,LB,2,LB-R2-M1,TBD,,TBD,
+4,66,LB,2,LB-R2-M2,TBD,,TBD,
+4,67,LB,2,LB-R2-M3,TBD,,TBD,
+4,68,LB,2,LB-R2-M4,TBD,,TBD,
+4,69,LB,2,LB-R2-M5,TBD,,TBD,
+4,70,LB,2,LB-R2-M6,TBD,,TBD,
+4,71,LB,2,LB-R2-M7,TBD,,TBD,
+4,72,LB,2,LB-R2-M8,TBD,,TBD,
+4,73,LB,2,LB-R2-M9,TBD,,TBD,
+4,74,LB,2,LB-R2-M10,TBD,,TBD,
+4,75,LB,2,LB-R2-M11,TBD,,TBD,
+4,76,LB,2,LB-R2-M12,TBD,,TBD,
+4,77,LB,2,LB-R2-M13,TBD,,TBD,
+4,78,LB,2,LB-R2-M14,TBD,,TBD,
+4,79,LB,2,LB-R2-M15,TBD,,TBD,
+4,80,LB,2,LB-R2-M16,TBD,,TBD,
+5,81,WB,3,WB-R3-M1,TBD,,TBD,
+5,82,WB,3,WB-R3-M2,TBD,,TBD,
+5,83,WB,3,WB-R3-M3,TBD,,TBD,
+5,84,WB,3,WB-R3-M4,TBD,,TBD,
+5,85,WB,3,WB-R3-M5,TBD,,TBD,
+5,86,WB,3,WB-R3-M6,TBD,,TBD,
+5,87,WB,3,WB-R3-M7,TBD,,TBD,
+5,88,WB,3,WB-R3-M8,TBD,,TBD,
+6,89,LB,3,LB-R3-M1,TBD,,TBD,
+6,90,LB,3,LB-R3-M2,TBD,,TBD,
+6,91,LB,3,LB-R3-M3,TBD,,TBD,
+6,92,LB,3,LB-R3-M4,TBD,,TBD,
+6,93,LB,3,LB-R3-M5,TBD,,TBD,
+6,94,LB,3,LB-R3-M6,TBD,,TBD,
+6,95,LB,3,LB-R3-M7,TBD,,TBD,
+6,96,LB,3,LB-R3-M8,TBD,,TBD,
+7,97,WB,4,WB-R4-M1,TBD,,TBD,
+7,98,WB,4,WB-R4-M2,TBD,,TBD,
+7,99,WB,4,WB-R4-M3,TBD,,TBD,
+7,100,WB,4,WB-R4-M4,TBD,,TBD,
+8,101,LB,4,LB-R4-M1,TBD,,TBD,
+8,102,LB,4,LB-R4-M2,TBD,,TBD,
+8,103,LB,4,LB-R4-M3,TBD,,TBD,
+8,104,LB,4,LB-R4-M4,TBD,,TBD,
+8,105,LB,4,LB-R4-M5,TBD,,TBD,
+8,106,LB,4,LB-R4-M6,TBD,,TBD,
+8,107,LB,4,LB-R4-M7,TBD,,TBD,
+8,108,LB,4,LB-R4-M8,TBD,,TBD,
+9,109,WB,5,WB-R5-M1,TBD,,TBD,
+9,110,WB,5,WB-R5-M2,TBD,,TBD,
+10,111,LB,5,LB-R5-M1,TBD,,TBD,
+10,112,LB,5,LB-R5-M2,TBD,,TBD,
+10,113,LB,5,LB-R5-M3,TBD,,TBD,
+10,114,LB,5,LB-R5-M4,TBD,,TBD,
+11,115,WB,6,WB-R6-M1,TBD,,TBD,
+12,116,LB,6,LB-R6-M1,TBD,,TBD,
+12,117,LB,6,LB-R6-M2,TBD,,TBD,
+12,118,LB,6,LB-R6-M3,TBD,,TBD,
+12,119,LB,6,LB-R6-M4,TBD,,TBD,
+13,120,LB,7,LB-R7-M1,TBD,,TBD,
+13,121,LB,7,LB-R7-M2,TBD,,TBD,
+14,122,LB,8,LB-R8-M1,TBD,,TBD,
+14,123,LB,8,LB-R8-M2,TBD,,TBD,
+15,124,LB,9,LB-R9-M1,TBD,,TBD,
+16,125,LB,10,LB-R10-M1,TBD,,TBD,
+17,126,LB,11,LB-R11-M1,TBD,,TBD,
+18,127,GF,1,GF-1,TBD,,TBD,
+18,128,GF,2,GF-2,TBD,,TBD,

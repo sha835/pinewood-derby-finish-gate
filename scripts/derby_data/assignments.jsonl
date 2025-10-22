@@ -1,0 +1,7 @@
+{"type": "assignment", "heat": 1, "match": "WB-R1-M1", "lane1_id": 1, "lane2_id": 2, "ts": 1761091945.1789732}
+{"type": "assignment", "heat": 1, "match": "WB-R1-M1", "lane1_id": 2, "lane2_id": 1, "ts": 1761092343.6970205}
+{"type": "assignment", "heat": 2, "match": "WB-R1-M2", "lane1_id": 3, "lane2_id": 4, "ts": 1761092381.8244193}
+{"type": "assignment", "heat": 3, "match": "WB-R1-M3", "lane1_id": 5, "lane2_id": 6, "ts": 1761092497.9866729}
+{"type": "assignment", "heat": 1, "match": "WB-R1-M1", "lane1_id": 1, "lane2_id": 2, "ts": 1761092819.7264972}
+{"type": "assignment", "heat": 2, "match": "WB-R1-M2", "lane1_id": 4, "lane2_id": 3, "ts": 1761092891.9809282}
+{"type": "assignment", "heat": 3, "match": "WB-R1-M3", "lane1_id": 6, "lane2_id": 5, "ts": 1761092985.9583926}

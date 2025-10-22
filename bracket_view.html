@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pinewood Derby — Live Bracket</title>
+  <style>
+    :root{
+      --bg:#0f172a; --card:#111827; --muted:#94a3b8; --text:#e5e7eb;
+      --line:#1f2937; --inprog:#0369a1; --done:#16a34a; --pending:#334155;
+      --accent:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,"Helvetica Neue",Arial}
+    header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:linear-gradient(180deg,rgba(15,23,42,0.95),rgba(15,23,42,0.85));backdrop-filter:blur(6px)}
+    .title{font-weight:800;letter-spacing:.3px}
+    .subtitle{color:var(--muted);font-size:14px}
+    .container{display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:16px;padding:16px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+    h2{margin:0 0 8px;font-size:18px}
+    .rounds{display:grid;grid-auto-flow:column;gap:10px;grid-auto-columns:minmax(240px,1fr);overflow-x:auto}
+    .round{display:flex;flex-direction:column;gap:8px}
+    .round>h3{margin:0;color:var(--muted);font-size:14px}
+    .match{border:1px solid var(--line);border-radius:10px;padding:8px;background:#0b1220;min-height:74px;display:flex;flex-direction:column;gap:6px}
+    .match.inprog{border-color:var(--inprog);box-shadow:0 0 0 1px rgba(3,105,161,.25) inset}
+    .match.done{border-color:var(--done);box-shadow:0 0 0 1px rgba(22,163,74,.25) inset}
+    .match.pending{border-color:var(--pending)}
+    .match-id{color:var(--muted);font-size:12px}
+    .pair{display:flex;gap:6px;align-items:center}
+    .seed{width:20px;height:20px;border-radius:6px;background:var(--line);color:var(--muted);display:grid;place-items:center;font-size:11px}
+    .name{font-weight:700;font-size:14px}
+    .rank{color:var(--muted);font-size:12px}
+    .pill{padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .pill.inprog{border-color:var(--inprog);color:#7dd3fc}
+    .pill.done{border-color:var(--done);color:#86efac}
+    .pill.pending{border-color:var(--pending);color:#cbd5e1}
+    #now{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 16px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+    #now strong{font-size:18px}
+    @media (max-width: 1100px){.container{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="title">Pinewood Derby — Live Bracket</div>
+      <div class="subtitle" id="subhead">Loading…</div>
+    </div>
+    <div id="now">
+      <div><strong>Now Racing:</strong> <span id="now_names">—</span></div>
+      <div class="subtitle"><span id="now_meta"></span></div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="panel">
+      <h2>Winners Bracket</h2>
+      <div id="wb" class="rounds"></div>
+    </section>
+    <section class="panel">
+      <h2>Losers Bracket</h2>
+      <div id="lb" class="rounds"></div>
+    </section>
+    <section class="panel">
+      <h2>Grand Final</h2>
+      <div id="gf"></div>
+    </section>
+  </main>
+<script>
+async function fetchJSON(url){
+  const res = await fetch(url + '?_=' + Date.now(), {cache:'no-store'});
+  if(!res.ok) throw new Error(url+' fetch failed');
+  return res.json();
+}
+function byRound(matches, bracket){
+  const out = {};
+  Object.values(matches).forEach(m=>{ if(m.bracket===bracket){ (out[m.round_no]=out[m.round_no]||[]).push(m); }});
+  for(const r in out){ out[r].sort((a,b)=>{
+    const am = parseInt((a.id.split('M')[1]||'0'),10);
+    const bm = parseInt((b.id.split('M')[1]||'0'),10);
+    return am-bm;
+  });}
+  return out;
+}
+function fmtRacer(racers, id){ if(!id) return {name:'—',rank:''}; const r = racers[id]; return r?{name:r.name,rank:r.rank||''}:{name:'#'+id,rank:''}; }
+function matchStatus(m){ return m.complete?'done':(m.heat_no?'inprog':'pending'); }
+function renderPair(racers, rid, isWinner){
+  const r = fmtRacer(racers, rid);
+  const short = r.name.split(' ').length>1 ? (r.name.split(' ')[0]+' '+r.name.split(' ').slice(-1)[0][0]+'.') : r.name;
+  return `<div class="pair"><div class="seed">${rid||''}</div><div><div class="name ${isWinner?'winner':''}">${short}</div><div class="rank">${r.rank}</div></div></div>`;
+}
+function renderMatch(racers, m){
+  const cls = matchStatus(m);
+  const a=m.slot_a, b=m.slot_b, w=m.winner_id;
+  const pa = renderPair(racers, a, w&&w===a);
+  const pb = renderPair(racers, b, w&&w===b);
+  const pill = cls==='done'?'Complete':(cls==='inprog'?`Heat ${m.heat_no}`:'Pending');
+  return `<div class="match ${cls}"><div class="match-id">${m.id}</div>${pa}${pb}<div><span class="pill ${cls}">${pill}</span></div></div>`;
+}
+function mountRounds(container, rounds, racers){
+  const host = document.getElementById(container); host.innerHTML='';
+  const maxRound = Math.max(0, ...Object.keys(rounds).map(Number));
+  for(let r=1;r<=maxRound;r++){
+    const col = document.createElement('div'); col.className='round';
+    const h=document.createElement('h3'); h.textContent='Round '+r; col.appendChild(h);
+    (rounds[r]||[]).forEach(m=>{ const el=document.createElement('div'); el.innerHTML=renderMatch(racers,m); col.appendChild(el.firstElementChild); });
+    host.appendChild(col);
+  }
+}
+async function tick(){
+  try{
+    const data = await fetchJSON('tourney_state.json');
+    const racers = data.racers||{}; const matches = data.matches||{};
+    const wb = byRound(matches,'WB'); const lb = byRound(matches,'LB');
+    mountRounds('wb', wb, racers); mountRounds('lb', lb, racers);
+    const gfList = Object.values(matches).filter(m=>m.bracket==='GF').sort((a,b)=>a.round_no-b.round_no);
+    document.getElementById('gf').innerHTML = gfList.map(m=>renderMatch(racers,m)).join('');
+    const total = Object.keys(racers).length;
+    const done = Object.values(matches).filter(m=>m.complete).length;
+    document.getElementById('subhead').textContent = `Racers: ${total} • Matches complete: ${done}`;
+    // Now Racing overlay
+    try{
+      const now = await fetchJSON('now_racing.json');
+      const n = `${now.lane1_name} vs ${now.lane2_name}`;
+      const meta = `Heat ${now.heat} • ${now.bracket} R${now.round} • Session ${now.session}`;
+      document.getElementById('now_names').textContent = n;
+      document.getElementById('now_meta').textContent = meta;
+    }catch(e){/* ignore until available */}
+  }catch(e){
+    document.getElementById('subhead').textContent = 'Waiting for state…';
+  }finally{
+    setTimeout(tick, 1000);
+  }
+}
+tick();
+</script>
+</body>
+</html>
