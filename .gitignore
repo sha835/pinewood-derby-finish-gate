@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.env
+.venv/
+venv/
+
+# Editors & OS
+.DS_Store
+.idea/
+.vscode/
+
+# Logs & junk
+*.log
+*.tmp
+*.swp
+
+# Build/output
+dist/
+build/
+
+# Arduino/PlatformIO
+.pio/
+*.hex
+*.elf
+
+# Media: consider Git LFS for many images/videos
+# (git lfs track "*.jpg" "*.png" "*.mp4")
